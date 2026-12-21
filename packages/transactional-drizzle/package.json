@@ -1,0 +1,49 @@
+{
+  "name": "@nestplatform/transactional-drizzle",
+  "version": "1.0.0",
+  "description": "Drizzle ORM transaction adapter for @nestplatform/transactional",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "rimraf dist tsconfig.tsbuildinfo && tsc -p tsconfig.json",
+    "test": "npm run build && npm exec -- tsc -p tsconfig.test.json && node --test test/*.test.cjs"
+  },
+  "dependencies": {
+    "@nestplatform/common": "^1.1.0"
+  },
+  "devDependencies": {
+    "@nestjs/drizzle": "^0.0.2",
+    "drizzle-orm": "^0.45.4"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^8.0.0 || ^9.0.0 || ^10.0.0 || ^11.0.0 || ^12.0.0",
+    "@nestjs/core": "^8.0.0 || ^9.0.0 || ^10.0.0 || ^11.0.0 || ^12.0.0",
+    "@nestjs/drizzle": "^0.0.2",
+    "@nestplatform/transactional": "^2.0.0",
+    "drizzle-orm": ">=0.30.0 <1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@nestjs/drizzle": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "transactional",
+    "drizzle"
+  ],
+  "author": "Đường Trung Nguyên",
+  "license": "MIT",
+  "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/duongtrungnguyenrc/nestplatform.git",
+    "directory": "packages/transactional-drizzle"
+  },
+  "bugs": {
+    "url": "https://github.com/duongtrungnguyenrc/nestplatform/issues"
+  },
+  "homepage": "https://github.com/duongtrungnguyenrc/nestplatform#readme",
+  "publishConfig": {
+    "access": "public"
+  }
+}

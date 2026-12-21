@@ -25,7 +25,7 @@ jobs:
       fail-fast: false
       matrix:
         typescript: ["5", "6"]
-        nest: ["8", "9", "10", "11"]
+        nest: ["8", "9", "10", "11", "12"]
         include:
           - nest: "8"
             typeorm: "9"
@@ -58,6 +58,15 @@ jobs:
             typeorm: "11"
             typeorm-lib: "0.3"
             mongoose: "11"
+            mongoose-lib: "9"
+            cache-manager: "3"
+            cache-manager-lib: "7"
+            keyv: "5"
+            build-cacheable: "true"
+          - nest: "12"
+            typeorm: "12"
+            typeorm-lib: "0.3"
+            mongoose: "12"
             mongoose-lib: "9"
             cache-manager: "3"
             cache-manager-lib: "7"
@@ -100,10 +109,50 @@ jobs:
       - run: npm run build -w @nestplatform/transactional
       - run: npm run build -w @nestplatform/transactional-typeorm
       - run: npm run build -w @nestplatform/transactional-mongoose
+      - run: npm run build -w @nestplatform/transactional-drizzle
+      - run: npm test -w @nestplatform/transactional-drizzle
+        if: matrix.nest == '12'
       - run: npm run build -w @nestplatform/distribution-lock
+        if: matrix.nest != '12'
       - run: npm run build -w @nestplatform/distribution-postgres-advisory-lock
+        if: matrix.nest != '12'
       - run: npm run build -w @nestplatform/redis
+        if: matrix.nest != '12'
       - run: npm run build -w @nestplatform/distribution-redlock
+        if: matrix.nest != '12'
       - run: npm run build -w @nestplatform/feign
+        if: matrix.nest != '12'
       - run: npm run build -w @nestplatform/cacheable
-        if: matrix.build-cacheable == 'true'
+        if: matrix.build-cacheable == 'true' && matrix.nest != '12'
+
+  typeorm-1-peer-matrix:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        typescript: ["5", "6"]
+        nest: ["11", "12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install TypeORM 1 compatibility versions
+        run: |
+          npm install --no-save --package-lock=false --legacy-peer-deps \
+            typescript@${{ matrix.typescript }} \
+            @nestjs/common@${{ matrix.nest }} \
+            @nestjs/core@${{ matrix.nest }} \
+            @nestjs/typeorm@${{ matrix.nest }} \
+            typeorm@1.1.4
+
+      - run: npm run build -w @nestplatform/common
+      - run: npm run build -w @nestplatform/transactional
+      - run: npm run build -w @nestplatform/transactional-typeorm
+      - run: npm run build -w basic

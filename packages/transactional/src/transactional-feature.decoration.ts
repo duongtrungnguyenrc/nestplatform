@@ -31,7 +31,6 @@ export class TransactionalFeatureDecoration extends FeatureDecoration {
    * Wrap a method with transaction management logic.
    * Resolves the correct adapter and delegates execution.
    */
-  // eslint-disable-next-line @typescript-eslint/ban-types
   public wrapMethodWithTransaction(instance: any, methodName: string, originalMethod: Function, options: TransactionalOptions): void {
     const adapterKey: string = options.adapter || DEFAULT_TRANSACTION_ADAPTER;
     const fallbackAdapter: ITransactionAdapter | undefined = Object.values(this.adapters)[0];

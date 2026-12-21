@@ -32,11 +32,7 @@ export type RollbackOnErrorPredicate = (error: any) => boolean;
  * - `RollbackOnErrorPredicate`: Custom logic to determine if the error should trigger a rollback.
  */
 export type RollbackOnError =
-  | boolean
-  | string
-  | (new (...args: any[]) => any)
-  | Array<string | (new (...args: any[]) => any)>
-  | RollbackOnErrorPredicate;
+  boolean | string | (new (...args: any[]) => any) | Array<string | (new (...args: any[]) => any)> | RollbackOnErrorPredicate;
 
 export enum TransactionPhase {
   /** Execute the listener before transaction commit */

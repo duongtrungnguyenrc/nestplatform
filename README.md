@@ -15,7 +15,7 @@
   <a href="https://www.npmjs.com/package/@nestplatform/transactional"><img src="https://img.shields.io/npm/dm/@nestplatform/transactional?label=downloads%2Fmonth&style=flat-square" alt="NPM downloads per month" /></a>
   <a href="https://github.com/duongtrungnguyenrc/nestplatform/stargazers"><img src="https://img.shields.io/github/stars/duongtrungnguyenrc/nestplatform?style=flat-square" alt="GitHub stars" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/duongtrungnguyenrc/nestplatform?style=flat-square" alt="License" /></a>
-  <img src="https://img.shields.io/badge/node-%3E%3D18-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js >= 18" />
+  <img src="https://img.shields.io/badge/node-%3E%3D20.19-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js >= 20.19" />
 </p>
 
 # @nestplatform Monorepo
@@ -25,25 +25,28 @@ This monorepo contains a collection of NestJS support libraries focused on high-
 ## Highlights
 
 - **Application-owned integrations**: NestJS, ORM, cache, Redis, PostgreSQL, and reflection packages are declared as peers where applications should control the runtime version.
-- **Broad NestJS coverage**: published packages are validated against NestJS 8, 9, 10, and 11. NestJS 12 remains unsupported until it is stable.
+- **Broad NestJS coverage**: the transactional packages support NestJS 8 through 12; `@nestjs/drizzle` integration is supported by NestJS 11 and 12. Other integrations retain their package-specific peer ranges.
 - **TypeScript coverage**: CI validates TypeScript 5 and TypeScript 6 compiler lines.
-- **Transaction-first runtime checks**: transactional TypeORM and Mongoose behavior is verified with runnable examples and service-backed integration checks.
+- **Transaction-first runtime checks**: TypeORM and Mongoose use service-backed examples; the Drizzle adapter tests integration with Nest's official `@nestjs/drizzle` provider.
 - **Release-safe publishing**: npm releases support dry runs, provenance, production audit, monorepo build gates, and already-published version skips.
 
 ## Packages
 
-| Package                                             | Current | Description                                                                     | Documentation                                                    |
-| --------------------------------------------------- | ------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `@nestplatform/common`                              | 1.1.x   | Shared utilities, decorators, and base module helpers.                          | [README](packages/common/README.md)                              |
-| `@nestplatform/transactional`                       | 2.0.x   | ORM-agnostic transactional management core for NestJS.                          | [README](packages/transactional/README.md)                       |
-| `@nestplatform/transactional-typeorm`               | 2.0.x   | TypeORM adapter for `@nestplatform/transactional`.                              | [README](packages/transactional-typeorm/README.md)               |
-| `@nestplatform/transactional-mongoose`              | 2.0.x   | Mongoose adapter for `@nestplatform/transactional`.                             | [README](packages/transactional-mongoose/README.md)              |
-| `@nestplatform/cacheable`                           | 1.1.x   | Spring-like declarative caching decorators for NestJS based on `cache-manager`. | [README](packages/cacheable/README.md)                           |
-| `@nestplatform/distribution-lock`                   | 1.1.x   | Shared distributed lock abstractions for NestJS applications.                   | [README](packages/distribution-lock/README.md)                   |
-| `@nestplatform/distribution-postgres-advisory-lock` | 1.1.x   | PostgreSQL advisory lock implementation for distributed locks.                  | [README](packages/distribution-postgres-advisory-lock/README.md) |
-| `@nestplatform/redis`                               | 1.1.x   | Redis module helpers backed by application-owned `ioredis`.                     | [README](packages/redis/README.md)                               |
-| `@nestplatform/distribution-redlock`                | 1.1.x   | Redis Redlock implementation for distributed locks.                             | [README](packages/distribution-redlock/README.md)                |
-| `@nestplatform/feign`                               | 1.1.x   | Declarative HTTP client library for NestJS inspired by Spring Cloud OpenFeign.  | [README](packages/feign/README.md)                               |
+Versions in this table are the release versions prepared in this checkout.
+
+| Package                                             | Current | Description                                                                            | Documentation                                                    |
+| --------------------------------------------------- | ------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `@nestplatform/common`                              | 1.1.1   | Shared utilities, decorators, and base module helpers.                                 | [README](packages/common/README.md)                              |
+| `@nestplatform/transactional`                       | 2.0.1   | ORM-agnostic transactional management core for NestJS.                                 | [README](packages/transactional/README.md)                       |
+| `@nestplatform/transactional-typeorm`               | 2.0.1   | TypeORM adapter for `@nestplatform/transactional`.                                     | [README](packages/transactional-typeorm/README.md)               |
+| `@nestplatform/transactional-mongoose`              | 2.0.1   | Mongoose adapter for `@nestplatform/transactional`.                                    | [README](packages/transactional-mongoose/README.md)              |
+| `@nestplatform/transactional-drizzle`               | 1.0.0   | Drizzle ORM adapter, including integration with the official `@nestjs/drizzle` module. | [README](packages/transactional-drizzle/README.md)               |
+| `@nestplatform/cacheable`                           | 1.1.x   | Spring-like declarative caching decorators for NestJS based on `cache-manager`.        | [README](packages/cacheable/README.md)                           |
+| `@nestplatform/distribution-lock`                   | 1.1.x   | Shared distributed lock abstractions for NestJS applications.                          | [README](packages/distribution-lock/README.md)                   |
+| `@nestplatform/distribution-postgres-advisory-lock` | 1.1.x   | PostgreSQL advisory lock implementation for distributed locks.                         | [README](packages/distribution-postgres-advisory-lock/README.md) |
+| `@nestplatform/redis`                               | 1.1.x   | Redis module helpers backed by application-owned `ioredis`.                            | [README](packages/redis/README.md)                               |
+| `@nestplatform/distribution-redlock`                | 1.1.x   | Redis Redlock implementation for distributed locks.                                    | [README](packages/distribution-redlock/README.md)                |
+| `@nestplatform/feign`                               | 1.1.x   | Declarative HTTP client library for NestJS inspired by Spring Cloud OpenFeign.         | [README](packages/feign/README.md)                               |
 
 ## Installation
 
@@ -55,6 +58,16 @@ npm install @nestplatform/transactional @nestplatform/transactional-typeorm type
 
 ```bash
 npm install @nestplatform/transactional @nestplatform/transactional-mongoose mongoose @nestjs/mongoose
+```
+
+```bash
+npm install @nestplatform/transactional @nestplatform/transactional-drizzle drizzle-orm
+```
+
+For integration with Nest's official Drizzle module, also install `@nestjs/drizzle`:
+
+```bash
+npm install @nestjs/drizzle
 ```
 
 ```bash
@@ -71,7 +84,7 @@ This project uses **Lerna** and **npm workspaces**.
 
 ### Prerequisites
 
-- Node.js >= 18
+- Node.js >= 20.19
 - npm >= 9
 
 ### Getting Started
@@ -95,14 +108,15 @@ npm run build -w @nestplatform/common
 npm run build -w @nestplatform/transactional
 npm run build -w @nestplatform/transactional-typeorm
 npm run build -w @nestplatform/transactional-mongoose
+npm test -w @nestplatform/transactional-drizzle
 ```
 
 ## CI/CD
 
-| Workflow              | Trigger                                                                           | Purpose                                                                   |
-| --------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Package Compatibility | Pull requests and pushes to `main` touching package sources or workspace metadata | Builds published packages across NestJS 8, 9, 10, 11 and TypeScript 5, 6. |
-| NPM Release           | Manual dispatch or published GitHub Release                                       | Builds, audits, and publishes public `@nestplatform/*` packages to npm.   |
+| Workflow              | Trigger                                                                           | Purpose                                                                                                                   |
+| --------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Package Compatibility | Pull requests and pushes to `main` touching package sources or workspace metadata | Builds supported packages across NestJS 8–12 and TypeScript 5, 6; runs the Drizzle adapter integration test on NestJS 12. |
+| NPM Release           | Manual dispatch or published GitHub Release                                       | Builds, audits, and publishes public `@nestplatform/*` packages to npm.                                                   |
 
 ### Release To NPM
 
@@ -127,7 +141,7 @@ Release checklist:
 1. Confirm package versions and changelog entries.
 2. Run the NPM Release workflow with `dry_run=true`.
 3. Create or publish the GitHub Release when the dry run is clean.
-4. Confirm npm package pages and provenance after publish.
+4. Confirm npm package pages and provenance after publish. The workflow includes `@nestplatform/transactional-drizzle`.
 
 ### TypeScript Compatibility
 
@@ -137,28 +151,28 @@ Published packages are validated against TypeScript 5 and TypeScript 6 in GitHub
 
 Published `@nestplatform/*` libraries declare NestJS packages as peer dependencies. Applications provide their own Nest runtime versions.
 
-| Package                                             | NestJS       | Integration Package                                      | TypeScript |
-| --------------------------------------------------- | ------------ | -------------------------------------------------------- | ---------- |
-| `@nestplatform/common`                              | 8, 9, 10, 11 | n/a                                                      | 5, 6       |
-| `@nestplatform/transactional`                       | 8, 9, 10, 11 | n/a                                                      | 5, 6       |
-| `@nestplatform/transactional-typeorm`               | 8, 9, 10, 11 | `@nestjs/typeorm` 9, 10, 11; TypeORM 0.3                 | 5, 6       |
-| `@nestplatform/transactional-mongoose`              | 8, 9, 10, 11 | `@nestjs/mongoose` 9, 10, 11; Mongoose 6, 7, 8, 9        | 5, 6       |
-| `@nestplatform/cacheable`                           | 9, 10, 11    | `@nestjs/cache-manager` 1, 2, 3; `cache-manager` 5, 6, 7 | 5, 6       |
-| `@nestplatform/distribution-lock`                   | 8, 9, 10, 11 | n/a                                                      | 5, 6       |
-| `@nestplatform/distribution-postgres-advisory-lock` | 8, 9, 10, 11 | `pg` 8 peer                                              | 5, 6       |
-| `@nestplatform/redis`                               | 8, 9, 10, 11 | `ioredis` 5 peer                                         | 5, 6       |
-| `@nestplatform/distribution-redlock`                | 8, 9, 10, 11 | `ioredis` 5 peer                                         | 5, 6       |
-| `@nestplatform/feign`                               | 8, 9, 10, 11 | n/a                                                      | 5, 6       |
+| Package                                             | NestJS           | Integration Package                                                    | TypeScript |
+| --------------------------------------------------- | ---------------- | ---------------------------------------------------------------------- | ---------- |
+| `@nestplatform/common`                              | 8, 9, 10, 11, 12 | n/a                                                                    | 5, 6       |
+| `@nestplatform/transactional`                       | 8, 9, 10, 11, 12 | n/a                                                                    | 5, 6       |
+| `@nestplatform/transactional-typeorm`               | 8, 9, 10, 11, 12 | `@nestjs/typeorm` 9, 10, 11, 12; TypeORM 0.3, 1.x (Nest TypeORM 11/12) | 5, 6       |
+| `@nestplatform/transactional-mongoose`              | 8, 9, 10, 11, 12 | `@nestjs/mongoose` 9, 10, 11, 12; Mongoose 6, 7, 8, 9                  | 5, 6       |
+| `@nestplatform/transactional-drizzle`               | 8, 9, 10, 11, 12 | Drizzle ORM 0.x; optional `@nestjs/drizzle` 0.0.2 on 11, 12            | 5, 6       |
+| `@nestplatform/cacheable`                           | 9, 10, 11        | `@nestjs/cache-manager` 1, 2, 3; `cache-manager` 5, 6, 7               | 5, 6       |
+| `@nestplatform/distribution-lock`                   | 8, 9, 10, 11     | n/a                                                                    | 5, 6       |
+| `@nestplatform/distribution-postgres-advisory-lock` | 8, 9, 10, 11     | `pg` 8 peer                                                            | 5, 6       |
+| `@nestplatform/redis`                               | 8, 9, 10, 11     | `ioredis` 5 peer                                                       | 5, 6       |
+| `@nestplatform/distribution-redlock`                | 8, 9, 10, 11     | `ioredis` 5 peer                                                       | 5, 6       |
+| `@nestplatform/feign`                               | 8, 9, 10, 11     | n/a                                                                    | 5, 6       |
 
-NestJS 12 is currently prerelease and is not included in peer ranges yet.
-
-The compatibility matrix is enforced by GitHub Actions for published packages. Transaction examples are pinned runnable apps and use concrete NestJS 11 dependencies.
+The compatibility matrix is enforced by GitHub Actions for published packages. The official `@nestjs/drizzle` package itself supports NestJS 11 and 12 and requires Node.js >= 20.19; using the adapter without that module is supported across the wider NestJS peer range. Transaction examples are pinned runnable apps and use concrete NestJS 11 dependencies.
 
 ## Production Notes
 
 - Install peer dependencies explicitly in the application, not through transitive dependencies from this monorepo.
 - Keep NestJS package versions aligned across `@nestjs/common`, `@nestjs/core`, and integration packages such as `@nestjs/typeorm`, `@nestjs/mongoose`, or `@nestjs/cache-manager`.
 - Use `@nestplatform/transactional` 2.x with the matching 2.x TypeORM or Mongoose adapter packages.
+- For Drizzle, register the database with `DrizzleModule.forRoot()` and provide `getDrizzleToken()` to `TransactionalModule.registerAsync()`; see the adapter documentation for default and named connections.
 - Treat distributed locks as infrastructure-sensitive components: configure Redis or PostgreSQL connectivity, retry behavior, and observability according to your deployment model.
 - Run the example applications against real PostgreSQL, MongoDB, or Redis services before adopting the matching integration in production.
 
@@ -168,9 +182,9 @@ There are several example NestJS projects to demonstrate the usage of these libr
 
 1. **`example/transactional-typeorm`**: Demonstrates @Transactional with TypeORM.
 2. **`example/transactional-mongoose`**: Demonstrates @Transactional with Mongoose.
-3. **`example/cacheable`**: Demonstrates declarative caching with @Cacheable, @CachePut, and @CacheEvict.
-4. **`example/feign`**: Demonstrates declarative HTTP clients.
-5. **`example/rest-client`**: Demonstrates advanced REST client configuration.
+3. **`packages/transactional-drizzle`**: Adapter documentation and integration tests for Drizzle, including `@nestjs/drizzle`.
+4. **`example/cacheable`**: Demonstrates declarative caching with @Cacheable, @CachePut, and @CacheEvict.
+5. **`example/feign`**: Demonstrates declarative HTTP clients.
 
 To run an example:
 

@@ -1,0 +1,5 @@
+src/
+test/
+tsconfig.test.json
+.DS_Store
+.gitignore

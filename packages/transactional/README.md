@@ -15,16 +15,14 @@ A powerful, ORM-agnostic transaction management module for NestJS, inspired by S
 
 ## Supported Versions
 
-| Dependency | Supported Versions |
-| --- | --- |
-| NestJS `@nestjs/common` | 8, 9, 10, 11 |
-| NestJS `@nestjs/core` | 8, 9, 10, 11 |
-| `reflect-metadata` | 0.1, 0.2 |
-| TypeScript | 5, 6 |
+| Dependency              | Supported Versions |
+| ----------------------- | ------------------ |
+| NestJS `@nestjs/common` | 8, 9, 10, 11, 12   |
+| NestJS `@nestjs/core`   | 8, 9, 10, 11, 12   |
+| `reflect-metadata`      | 0.1, 0.2           |
+| TypeScript              | 5, 6               |
 
 NestJS packages are intentionally peer dependencies so applications provide their own Nest runtime.
-
-NestJS 12 is currently prerelease and is not included in the peer range yet.
 
 ## Installation
 
@@ -47,6 +45,20 @@ npm install @nestplatform/transactional-typeorm
 ```bash
 npm install @nestplatform/transactional-mongoose
 ```
+
+3. Drizzle adapter
+
+```bash
+npm install drizzle-orm @nestplatform/transactional-drizzle
+```
+
+To use the official NestJS Drizzle module as the database provider, install it as well:
+
+```bash
+npm install @nestjs/drizzle
+```
+
+See the [`@nestplatform/transactional-drizzle` guide](../transactional-drizzle/README.md) for registering `DrizzleModule` and passing its `getDrizzleToken()` provider to `TransactionalModule.registerAsync()`.
 
 ## Usage
 
@@ -245,6 +257,11 @@ The transactional core creates a proxy around the decorated provider before exec
 Adapters should not implement recursive service proxying. They should only detect and replace their own resources, such as TypeORM repositories or Mongoose models.
 
 ## Changelog
+
+### 2.0.1
+
+- Added NestJS 12 peer dependency support.
+- Added the Drizzle ORM adapter.
 
 ### 2.0.0
 

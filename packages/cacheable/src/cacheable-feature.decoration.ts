@@ -1,6 +1,8 @@
 import { CACHE_MANAGER } from "@nestjs/cache-manager";
 import * as cacheManagerPackage from "cache-manager";
 import { Inject, Injectable } from "@nestjs/common";
+// `ms` uses an export assignment, so retain TypeScript's CommonJS import syntax.
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 import ms = require("ms");
 
 import { FeatureDecoration } from "@nestplatform/common";
@@ -100,7 +102,6 @@ export class CacheableFeatureDecoration extends FeatureDecoration {
       try {
         const cachedValue = await this.fetchCachedValue(cacheKeys[0]);
         if (cachedValue !== undefined && cachedValue !== null) return cachedValue;
-        /* eslint-disable-next-line no-empty */
       } catch {}
 
       const ttl: number | { ttl: number } | undefined = this.parseCacheTtl(options.ttl);
@@ -175,8 +176,6 @@ export class CacheableFeatureDecoration extends FeatureDecoration {
         });
 
         await Promise.all(keysToDelete.map((key: string): Promise<boolean> => Promise.resolve(this.cache.del(key))));
-
-        /* eslint-disable-next-line no-empty */
       } catch {} // Empty catch to avoid affecting the main logic
 
       return originalMethod.apply(instance, args);
