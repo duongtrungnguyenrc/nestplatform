@@ -84,6 +84,8 @@ For named Drizzle connections, pass the same connection name to `getDrizzleToken
 
 ## Propagation and isolation
 
+Run the [NestJS + PostgreSQL example](../../example/transactional-drizzle/README.md) to verify commit and rollback using the official `@nestjs/drizzle` provider. See the [transactional core guide](../transactional/README.md) for decorators and propagation.
+
 - `REQUIRED` joins an active Drizzle transaction or starts one.
 - `REQUIRES_NEW` starts a new transaction.
 - `NESTED` uses Drizzle's nested transaction API (savepoint); it starts a new transaction when none is active.

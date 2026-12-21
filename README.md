@@ -41,6 +41,7 @@ Versions in this table are the release versions prepared in this checkout.
 | `@nestplatform/transactional-typeorm`               | 2.0.1   | TypeORM adapter for `@nestplatform/transactional`.                                     | [README](packages/transactional-typeorm/README.md)               |
 | `@nestplatform/transactional-mongoose`              | 2.0.1   | Mongoose adapter for `@nestplatform/transactional`.                                    | [README](packages/transactional-mongoose/README.md)              |
 | `@nestplatform/transactional-drizzle`               | 1.0.0   | Drizzle ORM adapter, including integration with the official `@nestjs/drizzle` module. | [README](packages/transactional-drizzle/README.md)               |
+| `@nestplatform/transactional-pg`                    | 2.0.1   | Raw PostgreSQL transaction adapter using node-postgres.                                | [README](packages/transactional-pg/README.md)                    |
 | `@nestplatform/cacheable`                           | 1.1.x   | Spring-like declarative caching decorators for NestJS based on `cache-manager`.        | [README](packages/cacheable/README.md)                           |
 | `@nestplatform/distribution-lock`                   | 1.1.x   | Shared distributed lock abstractions for NestJS applications.                          | [README](packages/distribution-lock/README.md)                   |
 | `@nestplatform/distribution-postgres-advisory-lock` | 1.1.x   | PostgreSQL advisory lock implementation for distributed locks.                         | [README](packages/distribution-postgres-advisory-lock/README.md) |
@@ -58,6 +59,10 @@ npm install @nestplatform/transactional @nestplatform/transactional-typeorm type
 
 ```bash
 npm install @nestplatform/transactional @nestplatform/transactional-mongoose mongoose @nestjs/mongoose
+```
+
+```bash
+npm install @nestplatform/transactional @nestplatform/transactional-pg pg
 ```
 
 ```bash
@@ -84,7 +89,7 @@ This project uses **Lerna** and **npm workspaces**.
 
 ### Prerequisites
 
-- Node.js >= 20.19
+- Node.js 22.22.3+, 24.15+, or 26+ (see the root package engine range)
 - npm >= 9
 
 ### Getting Started
@@ -108,6 +113,7 @@ npm run build -w @nestplatform/common
 npm run build -w @nestplatform/transactional
 npm run build -w @nestplatform/transactional-typeorm
 npm run build -w @nestplatform/transactional-mongoose
+npm run build -w @nestplatform/transactional-pg
 npm test -w @nestplatform/transactional-drizzle
 ```
 
@@ -158,6 +164,7 @@ Published `@nestplatform/*` libraries declare NestJS packages as peer dependenci
 | `@nestplatform/transactional-typeorm`               | 8, 9, 10, 11, 12 | `@nestjs/typeorm` 9, 10, 11, 12; TypeORM 0.3, 1.x (Nest TypeORM 11/12) | 5, 6       |
 | `@nestplatform/transactional-mongoose`              | 8, 9, 10, 11, 12 | `@nestjs/mongoose` 9, 10, 11, 12; Mongoose 6, 7, 8, 9                  | 5, 6       |
 | `@nestplatform/transactional-drizzle`               | 8, 9, 10, 11, 12 | Drizzle ORM 0.x; optional `@nestjs/drizzle` 0.0.2 on 11, 12            | 5, 6       |
+| `@nestplatform/transactional-pg`                    | 8, 9, 10, 11, 12 | `pg` 8 peer                                                            | 5, 6       |
 | `@nestplatform/cacheable`                           | 9, 10, 11        | `@nestjs/cache-manager` 1, 2, 3; `cache-manager` 5, 6, 7               | 5, 6       |
 | `@nestplatform/distribution-lock`                   | 8, 9, 10, 11     | n/a                                                                    | 5, 6       |
 | `@nestplatform/distribution-postgres-advisory-lock` | 8, 9, 10, 11     | `pg` 8 peer                                                            | 5, 6       |
@@ -182,9 +189,12 @@ There are several example NestJS projects to demonstrate the usage of these libr
 
 1. **`example/transactional-typeorm`**: Demonstrates @Transactional with TypeORM.
 2. **`example/transactional-mongoose`**: Demonstrates @Transactional with Mongoose.
-3. **`packages/transactional-drizzle`**: Adapter documentation and integration tests for Drizzle, including `@nestjs/drizzle`.
-4. **`example/cacheable`**: Demonstrates declarative caching with @Cacheable, @CachePut, and @CacheEvict.
-5. **`example/feign`**: Demonstrates declarative HTTP clients.
+3. [Drizzle example](example/transactional-drizzle/README.md): Demonstrates the official `@nestjs/drizzle` integration with PostgreSQL.
+4. [Raw PostgreSQL example](example/transactional-pg/README.md): Demonstrates `pg.Pool` transaction binding without an ORM.
+5. **`example/cacheable`**: Demonstrates declarative caching with @Cacheable, @CachePut, and @CacheEvict.
+6. **`example/feign`**: Demonstrates declarative HTTP clients.
+
+The Drizzle and raw PostgreSQL examples run to completion via `npm run test:runtime` in their workspace (see linked guides).
 
 To run an example:
 

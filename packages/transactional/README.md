@@ -32,7 +32,14 @@ NestJS packages are intentionally peer dependencies so applications provide thei
 npm install @nestplatform/transactional
 ```
 
-### Install adapters
+### Install adapters and run examples
+
+| Adapter              | Driver / integration                      | Guide                                           | Runnable example                                         |
+| -------------------- | ----------------------------------------- | ----------------------------------------------- | -------------------------------------------------------- |
+| TypeORM              | `typeorm`, `@nestjs/typeorm`              | [TypeORM](../transactional-typeorm/README.md)   | [Example](../../example/transactional-typeorm)           |
+| Mongoose             | `mongoose`, `@nestjs/mongoose`            | [Mongoose](../transactional-mongoose/README.md) | [Example](../../example/transactional-mongoose)          |
+| PostgreSQL (raw SQL) | `pg`                                      | [PG](../transactional-pg/README.md)             | [Example](../../example/transactional-pg/README.md)      |
+| Drizzle ORM          | `drizzle-orm`, optional `@nestjs/drizzle` | [Drizzle](../transactional-drizzle/README.md)   | [Example](../../example/transactional-drizzle/README.md) |
 
 1. Typeorm adapter
 
@@ -46,7 +53,13 @@ npm install @nestplatform/transactional-typeorm
 npm install @nestplatform/transactional-mongoose
 ```
 
-3. Drizzle adapter
+3. PostgreSQL adapter (without an ORM)
+
+```bash
+npm install pg @nestplatform/transactional-pg
+```
+
+4. Drizzle adapter
 
 ```bash
 npm install drizzle-orm @nestplatform/transactional-drizzle
@@ -59,6 +72,8 @@ npm install @nestjs/drizzle
 ```
 
 See the [`@nestplatform/transactional-drizzle` guide](../transactional-drizzle/README.md) for registering `DrizzleModule` and passing its `getDrizzleToken()` provider to `TransactionalModule.registerAsync()`.
+
+For PostgreSQL with Drizzle, also install `pg`. Both PostgreSQL examples verify committed and rolled-back writes against a real database.
 
 ## Usage
 
@@ -82,6 +97,30 @@ import { TypeOrmTransactionAdapter } from "@nestplatform/transactional-typeorm";
   ],
 })
 export class AppModule {}
+```
+
+For raw PostgreSQL, register the same `Pool` instance injected into your services:
+
+```typescript
+import { Pool } from "pg";
+import { TransactionalModule } from "@nestplatform/transactional";
+import { PgTransactionAdapter } from "@nestplatform/transactional-pg";
+
+const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+TransactionalModule.register({ adapters: new PgTransactionAdapter(pool) });
+```
+
+For the official NestJS Drizzle provider, import `DrizzleModule.forRoot({ db })` and register:
+
+```typescript
+import { getDrizzleToken } from "@nestjs/drizzle";
+import { TransactionalModule } from "@nestplatform/transactional";
+import { DrizzleTransactionAdapter } from "@nestplatform/transactional-drizzle";
+
+TransactionalModule.registerAsync({
+  inject: [getDrizzleToken()],
+  useFactory: (db) => ({ adapters: new DrizzleTransactionAdapter(db) }),
+});
 ```
 
 ### Adapter contract for custom ORMs
