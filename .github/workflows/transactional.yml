@@ -10,6 +10,7 @@ on:
       - "packages/transactional/**"
       - "packages/transactional-typeorm/**"
       - "packages/transactional-mongoose/**"
+      - "packages/transactional-drizzle/**"
       - "example/transactional-typeorm/**"
       - "example/transactional-mongoose/**"
   push:
@@ -23,6 +24,7 @@ on:
       - "packages/transactional/**"
       - "packages/transactional-typeorm/**"
       - "packages/transactional-mongoose/**"
+      - "packages/transactional-drizzle/**"
       - "example/transactional-typeorm/**"
       - "example/transactional-mongoose/**"
 
@@ -51,6 +53,7 @@ jobs:
       - run: npm run build -w @nestplatform/transactional
       - run: npm run build -w @nestplatform/transactional-typeorm
       - run: npm run build -w @nestplatform/transactional-mongoose
+      - run: npm test -w @nestplatform/transactional-drizzle
       - run: npm run build -w basic
       - run: npm run build -w mongoose-example
 
@@ -126,6 +129,7 @@ jobs:
       - run: npm run build -w @nestplatform/common
       - run: npm run build -w @nestplatform/transactional
       - run: npm run build -w @nestplatform/transactional-mongoose
+      - run: npm run build -w @nestplatform/transactional-drizzle
       - run: npm run build -w mongoose-example
 
       - name: Verify Mongoose transactional runtime

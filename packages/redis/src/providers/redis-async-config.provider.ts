@@ -1,6 +1,6 @@
 import { FactoryProvider } from "@nestjs/common";
 
-import { RedisModuleConfigAsync, RedisConfig } from "../types";
+import { RedisModuleConfigAsync } from "../types";
 import { REDIS_CONFIG } from "../redis.constant";
 
 export const RedisAsyncConfigProvider = (config: RedisModuleConfigAsync): FactoryProvider<any> => ({

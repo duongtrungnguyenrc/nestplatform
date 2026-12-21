@@ -17,19 +17,17 @@ npm install @nestplatform/transactional @nestplatform/transactional-typeorm
 
 ## Supported Versions
 
-| Dependency | Supported Versions |
-| --- | --- |
-| NestJS `@nestjs/common` | 8, 9, 10, 11 |
-| NestJS `@nestjs/core` | 8, 9, 10, 11 |
-| `@nestjs/typeorm` | 9, 10, 11 |
-| TypeORM | 0.3 |
-| TypeScript | 5, 6 |
+| Dependency              | Supported Versions                  |
+| ----------------------- | ----------------------------------- |
+| NestJS `@nestjs/common` | 8, 9, 10, 11, 12                    |
+| NestJS `@nestjs/core`   | 8, 9, 10, 11, 12                    |
+| `@nestjs/typeorm`       | 9, 10, 11, 12                       |
+| TypeORM                 | 0.3; 1.x with Nest adapter 11 or 12 |
+| TypeScript              | 5, 6                                |
 
 NestJS packages are peer dependencies; your application owns the concrete Nest runtime versions.
 
-TypeORM is also a peer dependency so applications control the database integration version. TypeORM 1.x is not listed until its NestJS adapter support is stable.
-
-NestJS 12 is currently prerelease and is not included in the peer range yet.
+TypeORM is also a peer dependency so applications control the database integration version. TypeORM 1.x requires `@nestjs/typeorm` 11 or 12.
 
 ## Usage
 
@@ -83,6 +81,11 @@ In v2, `@nestplatform/transactional` core owns the service proxy. It recursively
 This keeps transaction behavior the same while making adapter maintenance smaller and more predictable.
 
 ## Changelog
+
+### 2.0.1
+
+- Added NestJS 12 and `@nestjs/typeorm` 12 peer dependency support.
+- Added TypeORM 1.x support with `@nestjs/typeorm` 11 and 12.
 
 ### 2.0.0
 

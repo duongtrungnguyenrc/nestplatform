@@ -14,7 +14,6 @@ export class TransactionalMetadataExplorer implements IFeatureExplorer {
    * Stores class-level @Transactional() options, keyed by class constructor.
    * Used to apply class-level defaults to all methods of the class.
    */
-  // eslint-disable-next-line @typescript-eslint/ban-types
   private readonly classLevelOptions = new Map<Function, TransactionalOptions>();
 
   constructor(
