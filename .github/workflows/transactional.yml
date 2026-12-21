@@ -11,6 +11,9 @@ on:
       - "packages/transactional-typeorm/**"
       - "packages/transactional-mongoose/**"
       - "packages/transactional-drizzle/**"
+      - "packages/transactional-pg/**"
+      - "example/transactional-drizzle/**"
+      - "example/transactional-pg/**"
       - "example/transactional-typeorm/**"
       - "example/transactional-mongoose/**"
   push:
@@ -25,6 +28,9 @@ on:
       - "packages/transactional-typeorm/**"
       - "packages/transactional-mongoose/**"
       - "packages/transactional-drizzle/**"
+      - "packages/transactional-pg/**"
+      - "example/transactional-drizzle/**"
+      - "example/transactional-pg/**"
       - "example/transactional-typeorm/**"
       - "example/transactional-mongoose/**"
 
@@ -54,6 +60,9 @@ jobs:
       - run: npm run build -w @nestplatform/transactional-typeorm
       - run: npm run build -w @nestplatform/transactional-mongoose
       - run: npm test -w @nestplatform/transactional-drizzle
+      - run: npm run build -w @nestplatform/transactional-pg
+      - run: npm run build -w pg-transactional-example
+      - run: npm run build -w drizzle-transactional-example
       - run: npm run build -w basic
       - run: npm run build -w mongoose-example
 
@@ -98,6 +107,17 @@ jobs:
           DB_PASSWORD: postgres
           DB_DATABASE: postgres
         run: npm run test:runtime -w basic
+
+      - run: npm run build -w @nestplatform/transactional-pg
+      - run: npm run build -w @nestplatform/transactional-drizzle
+      - run: npm run build -w pg-transactional-example
+      - run: npm run build -w drizzle-transactional-example
+      - name: Verify pg and Drizzle transactional runtime
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+        run: |
+          npm run test:runtime -w pg-transactional-example
+          npm run test:runtime -w drizzle-transactional-example
 
   mongoose-runtime:
     runs-on: ubuntu-latest

@@ -110,6 +110,7 @@ jobs:
       - run: npm run build -w @nestplatform/transactional-typeorm
       - run: npm run build -w @nestplatform/transactional-mongoose
       - run: npm run build -w @nestplatform/transactional-drizzle
+      - run: npm run build -w @nestplatform/transactional-pg
       - run: npm test -w @nestplatform/transactional-drizzle
         if: matrix.nest == '12'
       - run: npm run build -w @nestplatform/distribution-lock

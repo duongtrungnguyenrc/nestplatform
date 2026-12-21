@@ -67,6 +67,7 @@ jobs:
             packages/transactional-typeorm
             packages/transactional-mongoose
             packages/transactional-drizzle
+            packages/transactional-pg
             packages/cacheable
             packages/distribution-lock
             packages/distribution-postgres-advisory-lock
