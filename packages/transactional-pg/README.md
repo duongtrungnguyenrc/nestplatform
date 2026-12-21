@@ -58,6 +58,29 @@ The application owns the pool lifecycle. Close the pool on shutdown; use the sam
 - **Isolation Levels**: Supports `READ UNCOMMITTED`, `READ COMMITTED`, `REPEATABLE READ`, and `SERIALIZABLE`.
 - **Synchronizations**: Supports `beforeCommit`, `afterCommit`, `afterRollback`, and `afterCompletion` hooks.
 
+### Calling an undecorated method inside a transaction
+
+If a decorated method calls an undecorated method through `this` or an injected service, the core recursively proxies its receiver. When the called method uses the same registered `Pool`, `await pool.connect()` returns a proxy of the active transaction client rather than checking out another connection. Calling `client.release()` on that proxy is a no-op; the adapter releases the real client after commit or rollback.
+
+```typescript
+@Transactional()
+async createOrder(id: string) {
+  await this.orderRepository.insert(id);
+}
+
+// In the injected repository; no @Transactional() decorator needed.
+async insert(id: string) {
+  const client = await this.pool.connect();
+  try {
+    await client.query("INSERT INTO orders(id) VALUES ($1)", [id]);
+  } finally {
+    client.release();
+  }
+}
+```
+
+Access the pool through the proxied receiver; a pool captured in an external closure or accessed directly outside the proxied call chain is not intercepted. Outside transactions, `pool.connect()` retains its normal behavior. See the [runtime example](../../example/transactional-pg/README.md), which verifies the same PostgreSQL backend PID before, during, and after the repository call, as well as commit and rollback.
+
 ## License
 
 MIT

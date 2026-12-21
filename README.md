@@ -194,7 +194,7 @@ There are several example NestJS projects to demonstrate the usage of these libr
 5. **`example/cacheable`**: Demonstrates declarative caching with @Cacheable, @CachePut, and @CacheEvict.
 6. **`example/feign`**: Demonstrates declarative HTTP clients.
 
-The Drizzle and raw PostgreSQL examples run to completion via `npm run test:runtime` in their workspace (see linked guides).
+The Drizzle and raw PostgreSQL examples follow the NestJS module/controller/service structure. Start either with `npm run start:dev` or run its HTTP and database verification with `npm run test:runtime` (see linked guides).
 
 To run an example:
 
